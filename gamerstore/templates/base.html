@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GamerTech Mart🎮</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #0a0a0a;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        header {
+            background: black;
+            padding: 15px 30px;
+            border-bottom: 2px solid #00f7ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #9d00ff;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav a {
+            margin-left: 20px;
+            color: #00f7ff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff00ae;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: 2px solid #00f7ff;
+            color: #00f7ff;
+            display: inline-block;
+            margin: 10px 0;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #00f7ff;
+            color: black;
+        }
+
+        .card {
+            background: #111;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff00ea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(255, 0, 234, 0.5);
+        }
+
+        input, textarea {
+            background: black;
+            border: 1px solid #00f7ff;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        h1,h2,h3 {
+            color: #00f7ff;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">GamerTech Mart</div>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'browse' %}">Browse</a>
+        {% if user.is_authenticated %}
+            {% if user.role == 'vendor' %}
+                <a href="{% url 'vendor_dashboard' %}">Dashboard</a>
+            {% endif %}
+            <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" style="
+                background: none;
+                border: none;
+                color: #00f7ff;
+                margin-left: 20px;
+                cursor: pointer;
+                font-family: 'Orbitron', sans-serif;
+                font-size: inherit;
+            ">
+                Logout
+            </button>
+        </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register_buyer' %}">Register</a>
+        {% endif %}
+    </nav>
+</header>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

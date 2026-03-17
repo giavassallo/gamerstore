@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Vendor Dashboard</h2>
+
+<a href="{% url 'create_store' %}" class="btn">Create New Store</a>
+
+{% for store in stores %}
+<div class="card">
+    <h3>{{ store.name }}</h3>
+    <a href="{% url 'add_product' store.id %}" class="btn">Add Product</a>
+    <ul>
+        {% for product in store.product_set.all %}
+            <li>{{ product.name }} - ${{ product.price }} - Stock: {{ product.stock }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% empty %}
+<p>No stores yet.</p>
+{% endfor %}
+
+{% endblock %}

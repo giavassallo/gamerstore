@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reviews for {{ product.name }}</h2>
+
+{% for review in product.review_set.all %}
+<div class="card">
+    <p>{{ review.content }}</p>
+    <p>By: {{ review.user.username }}
+        {% if review.verified %}
+            <span class="verified-badge">[Verified]</span>
+        {% endif %}
+    </p>
+</div>
+{% empty %}
+<p>No reviews yet.</p>
+{% endfor %}
+
+<form method="post">
+    {% csrf_token %}
+    <textarea name="content" placeholder="Write your review"></textarea>
+    <button type="submit" class="btn">Submit Review</button>
+</form>
+{% endblock %}

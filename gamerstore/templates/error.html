@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Error</h2>
+<p>{{ message }}</p>
+<a href="{% url 'browse' %}" class="btn">Back to Browse</a>
+{% endblock %}

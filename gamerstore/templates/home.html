@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Welcome to GamerTech Market</h1>
+<p>Select your role to get started:</p>
+
+<a href="{% url 'register_buyer' %}" class="btn">Buyer</a>
+<a href="{% url 'register_vendor' %}" class="btn">Vendor</a>
+{% endblock %}
